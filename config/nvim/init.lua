@@ -83,7 +83,7 @@ vim.lsp.enable("pyright")
 
 -- ── LSP: JSON (vscode-json-language-server, Mason package `json-lsp`) ────────
 vim.lsp.config("jsonls", {
-  cmd = { vim.fn.stdpath("data") .. "/mason/bin/json-lsp", "--stdio" },
+  cmd = { vim.fn.stdpath("data") .. "/mason/bin/vscode-json-language-server", "--stdio" },
   filetypes = { "json", "jsonc" },
   root_markers = { ".git" },
   capabilities = capabilities,
