@@ -39,6 +39,25 @@ Language servers (Roslyn, Pyright, ZLS) are mostly **not** installed by the
 scripts below - see **[LANGUAGE-SERVERS.md](LANGUAGE-SERVERS.md)** for what to
 install by hand.
 
+### Mason packages
+
+Open `:Mason` and install these, or run the `:MasonInstall` line once per
+machine. The config does not install them for you.
+
+| Mason package | Language | Notes |
+| --- | --- | --- |
+| `roslyn-language-server` | C# (`.cs`) | `:MasonInstall roslyn-language-server`; needs the `dotnet` SDK |
+| `pyright` | Python | `:MasonInstall pyright` |
+| `json-lsp` | JSON, JSONC | `:MasonInstall json-lsp`; the binary it installs is `vscode-json-language-server` |
+| `yaml-language-server` | YAML | `:MasonInstall yaml-language-server` |
+
+```vim
+:MasonInstall roslyn-language-server pyright json-lsp yaml-language-server
+```
+
+ZLS is not a Mason package in this setup. Install `zls` with your system
+package manager so it is on `PATH` (see LANGUAGE-SERVERS.md section 5).
+
 ```bash
 ./arch/install-neovim.sh            # or: ./fedora/install-neovim.sh
 ```
