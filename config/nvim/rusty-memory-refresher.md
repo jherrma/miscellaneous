@@ -41,7 +41,7 @@ command line and press Enter.
 | Format code | `<leader>f` (also automatic on save for `.zig` / `.zon`) |
 | Search | `/text` then Enter |
 | Next / previous match | `n` / `N` |
-| Clear the search highlight | `:noh` then Enter |
+| Clear the search highlight | `:noh` then Enter or `Ctrl+L` |
 
 ---
 
