@@ -13,14 +13,14 @@
 # be enabled there. Idempotent.
 set -euo pipefail
 # shellcheck source=lib.sh
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 require_user
 
-# --- Tuning knobs (same values as fedora/setup-zram.sh) ----------------------
+# --- Tuning knobs (zram values originally from fedora/setup-zram.sh) ---------
 ZRAM_SIZE="min(ram, 8192)"
 # zstd level 15 (range 1-22, kernel default 3): better ratio, costs CPU on swap-out.
 ZRAM_ALGORITHM="zstd(level=15)"
-SWAPPINESS=120
+SWAPPINESS=90
 PAGE_CLUSTER=0
 JOURNAL_MAX="200M"
 # -----------------------------------------------------------------------------

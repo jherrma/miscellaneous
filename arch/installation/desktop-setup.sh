@@ -6,7 +6,7 @@
 # audio stack, Wayland support, the KDE apps, fonts and printing. Idempotent.
 set -euo pipefail
 # shellcheck source=lib.sh
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 require_user
 
 echo "Installing the desktop packages"

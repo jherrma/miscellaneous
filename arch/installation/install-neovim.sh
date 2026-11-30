@@ -4,7 +4,7 @@
 # (e.g. --link to symlink the repo directory instead of copying it).
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 echo "Installing Neovim and build dependencies"
 # git: lazy.nvim clones itself and every plugin

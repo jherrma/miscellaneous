@@ -5,8 +5,8 @@
 # counters even while the overall verdict still says PASSED, and shows a
 # desktop notification. There is no email.
 #
-#   The smartd options live in smart/smartd.conf (the -R, -C, -U warnings).
-#   Self-tests run from systemd timers in smart/systemd/: short daily at 02:00,
+#   The smartd options live in maintenance/smart/smartd.conf (the -R, -C, -U warnings).
+#   Self-tests run from systemd timers in maintenance/smart/systemd/: short daily at 02:00,
 #   long on Sundays at 03:00. Persistent=true runs a missed one at the next boot.
 #
 # Attribute IDs 5, 187, 197 and 198 are the usual ones on SATA SSDs and HDDs.
@@ -14,7 +14,7 @@
 # Idempotent: re-running rewrites the same config and hook.
 set -euo pipefail
 # shellcheck source=lib.sh
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 require_user
 
 echo "Installing smartmontools and libnotify"
@@ -22,7 +22,7 @@ sudo pacman -S --needed --noconfirm smartmontools libnotify
 
 echo "Installing the desktop notification hook for $USER"
 tmp="$(mktemp)"
-sed "s/@USER@/$USER/" "$ARCH_DIR/smart/notify.sh" >"$tmp"
+sed "s/@USER@/$USER/" "$ARCH_DIR/maintenance/smart/notify.sh" >"$tmp"
 sudo install -m 755 "$tmp" /usr/local/bin/smartd-notify.sh
 rm -f "$tmp"
 
@@ -30,13 +30,13 @@ echo "Writing /etc/smartd.conf (original kept as /etc/smartd.conf.orig)"
 if [ -e /etc/smartd.conf ] && [ ! -e /etc/smartd.conf.orig ]; then
   sudo cp /etc/smartd.conf /etc/smartd.conf.orig
 fi
-sudo install -m 644 "$ARCH_DIR/smart/smartd.conf" /etc/smartd.conf
+sudo install -m 644 "$ARCH_DIR/maintenance/smart/smartd.conf" /etc/smartd.conf
 
 echo "Installing the self-test script and timers"
-sudo install -m 755 "$ARCH_DIR/smart/selftest.sh" /usr/local/bin/smart-selftest.sh
+sudo install -m 755 "$ARCH_DIR/maintenance/smart/selftest.sh" /usr/local/bin/smart-selftest.sh
 for unit in smart-selftest-short.service smart-selftest-short.timer \
             smart-selftest-long.service smart-selftest-long.timer; do
-  sudo install -m 644 "$ARCH_DIR/smart/systemd/$unit" "/etc/systemd/system/$unit"
+  sudo install -m 644 "$ARCH_DIR/maintenance/smart/systemd/$unit" "/etc/systemd/system/$unit"
 done
 sudo systemctl daemon-reload
 

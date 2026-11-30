@@ -13,7 +13,7 @@
 # desktop-setup.sh.
 set -euo pipefail
 # shellcheck source=lib.sh
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 CPU=""
 TIMEZONE=""
@@ -86,7 +86,7 @@ arch-chroot /mnt env \
   NEW_HOSTNAME="$NEW_HOSTNAME" \
   NEW_USER="$NEW_USER" \
   KEYMAP="$KEYMAP" \
-  bash /root/miscellaneous/arch/chroot.sh
+  bash /root/miscellaneous/arch/installation/chroot.sh
 
 echo "Unmounting /mnt"
 umount -R /mnt
@@ -97,6 +97,6 @@ Base installation finished. Next:
   1. reboot and remove the installation medium
   2. log in as $NEW_USER on the console
      (Wi-Fi only machine? connect first: nmcli device wifi connect <SSID> --ask)
-  3. cd ~/miscellaneous/arch && ./desktop-setup.sh
-     then ./tweaks.sh and ./apps-setup.sh
+  3. cd ~/miscellaneous/arch && ./installation/desktop-setup.sh
+     then ./maintenance/tweaks.sh and ./installation/apps-setup.sh
 EOF
