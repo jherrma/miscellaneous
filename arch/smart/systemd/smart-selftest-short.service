@@ -1,0 +1,6 @@
+[Unit]
+Description=Start a short SMART self-test on all disks
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/smart-selftest.sh short

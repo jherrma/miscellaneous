@@ -72,6 +72,7 @@ Then run, in this order:
 |---|---|
 | `desktop-setup.sh` | KDE Plasma + Plasma Login Manager, PipeWire audio, Wayland, Vulkan driver, KDE apps, fonts, printing |
 | `tweaks.sh` | mirror refresh timer, `/boot` backup hook, zram + sysctl tuning, journald size limit, unneeded services off, kernel audit off (`audit=0`), ufw firewall (SSH allowed if sshd is enabled) |
+| `smart-monitoring.sh` | smartd checks all drives, warns on bad-block counter changes even while the verdict says PASSED, desktop notification (no email); short self-test daily 02:00 and long self-test Sunday 03:00 via systemd timers that catch up after the PC was off |
 | `apps-setup.sh` | `packages/apps.txt`, paru + `packages/aur.txt`, snapd + snaps, Flatpaks |
 | `install-neovim.sh` | Neovim and its configuration |
 

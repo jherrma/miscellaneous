@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly long SMART self-test (Sunday)
+
+[Timer]
+OnCalendar=Sun *-*-* 03:00:00
+# If the PC was off on Sunday at 03:00, run as soon as it is next up.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
