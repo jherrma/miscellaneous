@@ -5,7 +5,7 @@ Files here reproduce my Firefox setup on a new machine or profile.
 | File | What it is |
 |---|---|
 | `user.js` | The file my Firefox profile uses now: arkenfox user.js v144 (dated 21 April 2026) with my local changes |
-| `my-ublock-backup_2026-11-04_18.46.20.txt` | uBlock Origin 1.75.2 settings export (filter lists, whitelist, dynamic rules, user filters) |
+| `my-ublock-backup_2026-11-30_14.50.33.txt` | uBlock Origin 1.77.4 settings export (filter lists, whitelist, dynamic rules, user filters) |
 
 ## Local changes in user.js
 
@@ -15,7 +15,7 @@ Applied on top of the upstream arkenfox file. Search the file for these names.
 - **No clearing at shutdown:** `privacy.sanitize.sanitizeOnShutdown` = false. Clear-history flags reset to Firefox defaults (`privacy.clearOnShutdown_v2.*`, `privacy.clearSiteData.*`, `privacy.clearHistory.*`, `privacy.sanitize.timeSpan` = 1).
 - **Restore previous session on start:** `browser.startup.page` = 3, `browser.startup.homepage` = `about:home`, `browser.sessionstore.privacy_level` = 0 (2 blocks session restore).
 - **Disk cache on:** `browser.cache.disk.enable` = true.
-- **Toolbar layout pinned:** `browser.uiCustomization.state` is copied from the profile's `prefs.js`, with the sidebar button removed from the nav bar. Any toolbar change in Firefox is reset on the next start until this line is updated.
+- **Toolbar layout pinned:** `browser.uiCustomization.state` is copied from the profile's `prefs.js`, with the sidebar button removed from the nav bar. Bitwarden and uBlock Origin are both pinned in the nav bar. Any toolbar change in Firefox is reset on the next start until this line is updated. Without the Bitwarden entry, Bitwarden is unpinned on every start.
 - **Downloads button always visible:** `browser.download.autohideButton` = false. The Firefox default hides it when idle.
 - **Fingerprint resistance off:** `privacy.resistFingerprinting` = false, appended at the end of the file. With it on, the colonist.io game board rendered black. This removes fingerprint resistance for every site.
 
@@ -33,7 +33,7 @@ Firefox does not read `user.js` from this folder on its own. It only takes effec
 ## Updating
 
 - **arkenfox:** download the new `user.js` from https://github.com/arkenfox/user.js, re-apply the local changes above, and check the diff.
-- **uBO backup:** use Settings → Back up in the uBO dashboard and replace the JSON file here. Keep the timestamp in the filename.
+- **uBO backup:** use Settings → Back up in the uBO dashboard and replace the JSON file here. Keep the timestamp in the filename. Delete the old file so only one backup is in the folder.
 
 ## Not covered
 
