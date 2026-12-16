@@ -55,4 +55,5 @@ noto-fonts
 noto-fonts-emoji
 ttf-opensans
 adobe-source-code-pro-fonts
+ttf-nerd-fonts-symbols      # icon fallback glyphs for the terminal (Ghostty uses Noto Sans Mono)
 papirus-icon-theme
