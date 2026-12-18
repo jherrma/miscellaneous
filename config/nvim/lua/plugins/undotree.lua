@@ -3,6 +3,6 @@ return {
 	branch = "master",
 	lazy = false,
 	keys = {
-		{"<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Open the Undo-Tree"},
-	}
-} 
+		{ "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Open the Undo-Tree" },
+	},
+}

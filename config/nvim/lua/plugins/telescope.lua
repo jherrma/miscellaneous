@@ -1,5 +1,6 @@
 return {
-	"nvim-telescope/telescope.nvim", version = "*",
+	"nvim-telescope/telescope.nvim",
+	version = "*",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		-- optional but recommended
@@ -7,7 +8,7 @@ return {
 	},
 	cmd = "Telescope",
 	keys = {
-		{"<C-p>", "<cmd>Telescope find_files<cr>", desc = "Find Files"},
-		{"<leader>lg", "<cmd>Telescope live_grep<cr>", desc = "Search within Files"},
-	}
+		{ "<C-p>", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
+		{ "<leader>ff", "<cmd>Telescope live_grep<cr>", desc = "Search within Files" },
+	},
 }

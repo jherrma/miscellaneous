@@ -1,7 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "main",
-	lazy = false,                 -- main does not support lazy-loading
+	lazy = false, -- main does not support lazy-loading
 	build = ":TSUpdate",
 	config = function()
 		local ts = require("nvim-treesitter")
@@ -40,6 +40,9 @@ return {
 			"markdown_inline",
 			"xml",
 			"latex",
+			"html",
+			"css",
+			"scss",
 		}
 		ts.install(languages)
 
