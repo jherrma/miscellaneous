@@ -1,7 +1,7 @@
 # Neovim configuration
 
 The tracked copy of `~/.config/nvim`. A lean setup for Neovim 0.11+ with native
-LSP (no lsp-zero or lspconfig), nvim-cmp completion, treesitter, and lazy.nvim.
+LSP (no lsp-zero or lspconfig), treesitter, and lazy.nvim.
 Languages: Zig, Go, Python, C# (Roslyn), JSON, and YAML.
 
 ## Layout
