@@ -6,22 +6,22 @@ vim.lsp.config("*", { capabilities = capabilities })
 -- languages
 vim.lsp.config("zls", require("lsp.zls"))
 vim.lsp.config("gopls", require("lsp.go"))
-vim.lsp.config("pyrigth", require("lsp.python"))
+vim.lsp.config("pyright", require("lsp.python"))
 
 -- structured files
 vim.lsp.config("json", require("lsp.json"))
 vim.lsp.config("yaml", require("lsp.yaml"))
 
 vim.lsp.enable({
-	-- languages
-	"zls",
-	"gopls",
-	"pyright",
-	-- c_sharp is handled by the roslyn plugin
+    -- languages
+    "zls",
+    "gopls",
+    "pyright",
+    -- c_sharp is handled by the roslyn plugin
 
-	-- structured files
-	"json",
-	"yaml",
+    -- structured files
+    "json",
+    "yaml",
 })
 
 -- Default lsp config
@@ -38,21 +38,21 @@ vim.lsp.enable({
 -- "gO" is mapped to |vim.lsp.buf.document_symbol()|
 
 vim.api.nvim_create_autocmd("LspAttach", {
-	group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
-	callback = function(args)
-		local map = function(keys, fn, desc)
-			vim.keymap.set("n", keys, fn, { buffer = args.buf, desc = "LSP: " .. desc })
-		end
-		map("gd", vim.lsp.buf.definition, "Goto definition")
-		map("gD", vim.lsp.buf.declaration, "Goto declaration")
-		map("K", vim.lsp.buf.hover, "Hover docs")
-		map("grf", vim.lsp.buf.format, "Format code")
-		map("<leader>e", vim.diagnostic.open_float, "Line diagnostics")
-		map("[d", function()
-			vim.diagnostic.jump({ count = -1 })
-		end, "Prev diagnostic")
-		map("]d", function()
-			vim.diagnostic.jump({ count = 1 })
-		end, "Next diagnostic")
-	end,
+    group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+    callback = function(args)
+        local map = function(keys, fn, desc)
+            vim.keymap.set("n", keys, fn, { buffer = args.buf, desc = "LSP: " .. desc })
+        end
+        map("gd", vim.lsp.buf.definition, "Goto definition")
+        map("gD", vim.lsp.buf.declaration, "Goto declaration")
+        map("K", vim.lsp.buf.hover, "Hover docs")
+        map("grf", vim.lsp.buf.format, "Format code")
+        map("<leader>e", vim.diagnostic.open_float, "Line diagnostics")
+        map("[d", function()
+            vim.diagnostic.jump({ count = -1 })
+        end, "Prev diagnostic")
+        map("]d", function()
+            vim.diagnostic.jump({ count = 1 })
+        end, "Next diagnostic")
+    end,
 })
