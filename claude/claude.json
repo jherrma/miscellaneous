@@ -1,0 +1,31 @@
+{
+    "mcpServers": {
+        "firefox": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@mozilla/firefox-mcp@latest",
+                "--headless",
+                "--viewport",
+                "1280x720",
+                "--profilePath",
+                "~/.firefox-mcp/claude",
+                "--output-file",
+                "/dev/null"
+            ],
+            "env": {
+                "START_URL": "about:blank"
+            }
+        },
+        "brave-search": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@brave/brave-search-mcp-server"
+            ],
+            "env": {
+                "BRAVE_API_KEY": "<api-key>"
+            }
+        }
+    }
+}
